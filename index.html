@@ -24,7 +24,6 @@ a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transpar
 .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .logo { width: 32px; height: 32px; border-radius: 10px; background: var(--p); display: flex; align-items: center; justify-content: center; flex: none; }
 .bname { font-weight: 700; color: var(--p); white-space: nowrap; font-family: 'Playfair Display', serif; font-size: 18px; }
-.demo { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; }
 .langs { display: flex; background: var(--soft); border-radius: 999px; padding: 3px; gap: 2px; flex: none; }
 .langs button { border: 0; background: transparent; cursor: pointer; font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 999px; color: var(--muted); line-height: 1; }
 .langs button.on { background: var(--p); color: #fff; }
@@ -175,11 +174,140 @@ a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transpar
 .soc-tx { display: flex; flex-direction: column; min-width: 0; }
 .soc-tx b { font-size: 13px; font-weight: 700; line-height: 1.2; }
 .soc-tx small { font-size: 9.5px; font-weight: 500; color: var(--muted); line-height: 1.25; overflow-wrap: anywhere; }
+
+/* desktop: adaptive layout for tablets and computers (mobile < 768px unchanged) */
+@media (min-width: 768px) {
+  .page { max-width: 1120px; padding: 18px 28px 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: stretch; }
+  .page > * { grid-column: 1 / -1; min-width: 0; }
+
+  .top { height: 64px; margin-bottom: 18px; padding: 0 6px; }
+  .brand { gap: 12px; }
+  .brand-logo { height: 54px; }
+  .bname { font-size: 26px; letter-spacing: .3px; }
+  .langs { padding: 4px; gap: 3px; }
+  .langs button { font-size: 13px; padding: 8px 14px; }
+
+  .hero { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 480px; border-radius: 28px; background: linear-gradient(150deg, #2b5c31 0%, #1a3d20 60%, #153318 100%); }
+  .hero > img { grid-column: 1; grid-row: 1; object-position: 50% 50% !important; }
+  .hero .ov { background: linear-gradient(90deg, rgba(9,22,11,.18) 0%, rgba(9,22,11,0) 30%, rgba(9,22,11,0) 44%, rgba(21,51,24,0) 44.1%); }
+  .rating { top: 20px; left: 20px; font-size: 13px; padding: 7px 13px 7px 11px; }
+  .htext { left: 348px; right: 40px; bottom: auto; top: 50%; transform: translateY(-50%); }
+  .htext h1 { font-size: 52px; letter-spacing: .5px; }
+  .htext .sub { font-size: 19px; margin-top: 10px; line-height: 1.35; }
+  .htext .loc { font-size: 15px; margin-top: 16px; white-space: normal; }
+  .htext .loc svg { flex: none; width: 16px; height: 16px; }
+
+  .tabs { gap: 14px; margin-top: 18px; }
+  .tab { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-content: center; align-items: center; column-gap: 14px; row-gap: 2px; min-height: 76px; padding: 12px 18px; border-radius: 18px; }
+  .tab .tic { grid-row: 1 / span 2; grid-column: 1; }
+  .tab .t1 { grid-column: 2; grid-row: 1; align-self: end; }
+  .tab .t2 { grid-column: 2; grid-row: 2; align-self: start; }
+  .tab .t1, .tab .t2 { text-align: left; }
+  .tic { width: 40px; height: 40px; border-radius: 13px; }
+  .tic svg { width: 20px; height: 20px; }
+  .t1 { font-size: 16px; }
+  .t2 { font-size: 12.5px; }
+
+  .gal { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1fr; height: 330px; gap: 14px; margin-top: 18px; }
+  .g.big { grid-row: auto; }
+  .g { border-radius: 20px; }
+  .g .cap { left: 12px; bottom: 12px; font-size: 13px; padding: 6px 12px; }
+
+  .chips { justify-content: center; gap: 10px; margin-top: 16px; }
+  .chip { font-size: 13px; padding: 8px 14px; gap: 7px; }
+
+  .sec { margin-top: 32px; }
+  .sec-h { margin-bottom: 14px; }
+  .sec-h h2 { font-size: 30px; }
+  #cabins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  #cabins .sec-h { grid-column: 1 / -1; }
+  .cab { margin-bottom: 0; display: flex; flex-direction: column; }
+  .cab-cover { height: 300px; }
+  .cab-cover h3 { font-size: 25px; }
+  .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; overflow: visible; padding: 9px 10px 10px; }
+  .strip .th { width: auto; height: auto; aspect-ratio: 5 / 4; }
+
+  .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+  .of { padding: 16px 16px; gap: 14px; border-radius: 20px; }
+  .oi { width: 48px; height: 48px; border-radius: 15px; }
+  .of h3 { font-size: 15.5px; }
+  .of p { font-size: 13px; }
+
+  .menu { margin-top: 32px; padding: 34px 40px 30px; border-radius: 28px; }
+  .menu:before { left: 14px; right: 14px; top: 14px; bottom: 14px; border-radius: 20px; }
+  .m-head img { width: 110px; }
+  .m-head h2 { font-size: 34px; }
+  .m-dinner { max-width: 760px; margin: 20px auto 0; padding: 16px 22px 18px; }
+  .m-dinner h3 { font-size: 23px; }
+  .m-dinner p { font-size: 14px; }
+  .m-grp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; margin-top: 18px; }
+  .m-grp > .m-grp-h, .m-grp > .m-photo, .m-grp > .m-note { grid-column: 1 / -1; }
+  .m-grp-h span { font-size: 12.5px; }
+  .dish { padding: 13px 6px; }
+  .dish .pic { width: 72px; height: 72px; }
+  .dish .pic img { max-width: 72px; max-height: 72px; }
+  .dish .pic.rect img { width: 72px; height: 72px; }
+  .dish .pic.rect.tall img { width: 56px; }
+  .dish .m1 { font-size: 15.5px; }
+  .dish .m2 { font-size: 13px; }
+  .dish .m3 { font-size: 12.5px; }
+  .dish .pr { font-size: 13.5px; padding: 6px 11px; }
+  .m-photo { height: 320px; margin-top: 14px; }
+  .m-note { margin-top: 14px; padding: 12px 16px; }
+  .m-note .m1 { font-size: 13.5px; }
+  .m-note .m2, .m-note .m3 { font-size: 12.5px; }
+  .m-wa { max-width: 420px; margin: 22px auto 4px; height: 50px; font-size: 15px; }
+
+  .page > .card { grid-column: 1; margin-top: 32px; padding: 24px 24px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .page > .transfer { grid-column: 2; margin-top: 32px; padding: 28px 28px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .ch h2 { font-size: 19px; }
+  .wa { height: 54px; font-size: 15.5px; }
+  .mp { height: 46px; font-size: 14px; }
+  .transfer h2 { font-size: 28px; }
+  .transfer p { font-size: 14px; max-width: 460px; }
+  .tr-chip { font-size: 12.5px; padding: 7px 12px; }
+
+  .social { margin: 28px auto 0; width: 100%; max-width: 560px; padding: 18px 18px 16px; }
+  .soc-h { font-size: 12px; }
+  .soc { padding: 10px 14px; }
+  .soc-tx b { font-size: 14px; }
+  .foot { margin-top: 18px; font-size: 12px; padding: 0 8px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero { height: 440px; grid-template-columns: 270px minmax(0, 1fr); }
+  .htext { left: 306px; right: 28px; }
+  .htext h1 { font-size: 42px; }
+  .htext .sub { font-size: 17px; }
+  .hero .ov { background: none; }
+  .gal { height: 280px; }
+  .cab-cover { height: 250px; }
+  #cabins { gap: 14px; }
+  .strip .th { width: 76px; height: 60px; }
+  .tab { column-gap: 10px; padding: 12px 10px; }
+  .menu { padding: 30px 26px 26px; }
+  .m-grp { column-gap: 22px; }
+  .page > .card, .page > .transfer { padding: 20px 18px 18px; }
+  .card .wa { font-size: 13.5px; }
+}
+
+@media (min-width: 1024px) {
+  .page { padding: 22px 32px 44px; column-gap: 24px; }
+  .hero { height: 560px; grid-template-columns: 340px minmax(0, 1fr); }
+  .htext { left: 404px; right: 64px; }
+  .htext h1 { font-size: 64px; }
+  .htext .sub { font-size: 21px; margin-top: 12px; }
+  .htext .loc { font-size: 16px; margin-top: 18px; }
+  .gal { height: 380px; }
+  .cab-cover { height: 340px; }
+  .strip .th { width: 96px; height: 74px; }
+  .m-photo { height: 360px; }
+}
 </style></head>
 <body>
 <div class="page">
   <div class="top">
-    <div class="brand"><img class="brand-logo" data-im="16" alt="Kolsay &amp; Kaiyndy lakes COZYREST"><div class="bname serif">COZYREST</div><div class="demo">DEMO</div></div>
+    <div class="brand"><img class="brand-logo" data-im="16" alt="Kolsay &amp; Kaiyndy lakes COZYREST"><div class="bname serif">COZYREST</div></div>
     <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru" class="on">РУС</button><button type="button" data-lang="en">ENG</button><button type="button" data-lang="kk">ҚАЗ</button></div>
   </div>
   <div class="hero">
